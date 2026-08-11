@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalTabs Privacy Policy</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.65; max-width: 760px; margin: 0 auto; padding: 40px 20px; color: #222; background: #fbfaf8; }
+h1 { letter-spacing: -0.01em; } h2 { margin-top: 2em; }
+a { color: #1f6f5c; } code { background: rgba(127,127,127,.15); padding: 1px 5px; border-radius: 4px; }
+footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid rgba(127,127,127,.3); font-size: .9em; color: #666; }
+@media (prefers-color-scheme: dark) { body { color: #ddd; background: #161513; } a { color: #6fbfa8; } footer { color: #999; } }
+</style></head><body>
+<h1>LocalTabs Privacy Policy</h1>
+<p><strong>Last updated:</strong> 2026-08-05</p>
+<h2>Overview</h2>
+<p>LocalTabs collects zero personal data and makes zero network calls. Your session data (tab titles and URLs) never leaves your device or any folder you choose to store it in. We have no servers, backend, accounts system, or telemetry.</p>
+<h2>What data LocalTabs collects</h2>
+<p>LocalTabs reads the <strong>titles and URLs of tabs in your active browser window</strong> when you click "Save session." This data is used solely to create a snapshot of your current tabs so you can restore them later.</p>
+<h2>Where your data is stored</h2>
+<h3>Free tier</h3>
+<p>Session data (tab titles and URLs) is stored on your own machine in <code>chrome.storage.local</code>, a local browser storage area. You can inspect and delete this data at any time via <code>chrome://extensions</code> → LocalTabs → Storage.</p>
+<h3>Paid vault tier</h3>
+<p>Session data is additionally written as plain, unencrypted JSON files to a folder you choose on your device (via the File System Access API). Each session snapshot is a separate <code>.json</code> file in your chosen vault folder, timestamped and readable as plaintext.</p>
+<h2>The plaintext and cloud storage caveat</h2>
+<p><strong>If you select a vault folder, be aware:</strong></p>
+<p>LocalTabs stores session data as plain text. If you point the vault at a folder synced by Dropbox, Google Drive, OneDrive, or any other cloud storage service, your complete saved session history (including all tab titles and URLs) will be uploaded to that service and readable by anyone with access to your account.</p>
+<p>A folder on your local disk, not synced to the cloud, is the private choice. LocalTabs itself never uploads anything. Any exposure comes entirely from where you choose to place the vault folder and whether you sync it to a third-party cloud provider.</p>
+<p>This caveat is shown again in-product before you commit to a vault folder. You control where the data goes.</p>
+<h2>What data is transmitted</h2>
+<p><strong>None.</strong> LocalTabs makes zero network calls. License key validation happens offline using a local checksum. Session data is never sent anywhere outside your browser and your chosen folder.</p>
+<p>This has been adversarially verified by QA with a browser-wide network request listener across all features (save, restore, search, import, unlock, vault operations). Zero non-extension requests.</p>
+<h2>Permissions we use</h2>
+<ul>
+<li><strong><code>tabs</code></strong> — to read the title and URL of tabs in the active window when you save a session. Used for that purpose only.</li>
+<li><strong><code>storage</code></strong> — to save your sessions in <code>chrome.storage.local</code> on your machine.</li>
+<li><strong><code>unlimitedStorage</code></strong> — to allow an unlimited number of sessions without hitting the default browser storage quota.</li>
+</ul>
+<p>We request no other permissions. We do not access <code>&lt;all_urls&gt;</code> and use no host permissions, so LocalTabs cannot read the <em>contents</em> of any page you visit — only tab titles and URLs.</p>
+<p>To be precise about what the <code>tabs</code> permission technically allows versus what LocalTabs actually does: the permission would permit reading tabs across all your windows at any time. LocalTabs reads tabs <strong>only from the current window, and only at the moment you click "Save session."</strong> It does not read tabs in the background, on a timer, or from other windows.</p>
+<h2>Third-party access</h2>
+<p>LocalTabs has no third-party integrations, no backend services, and no accounts. No third party has access to your session data.</p>
+<p>If you use the import feature to load sessions from OneTab, Session Buddy, or Tab Session Manager export files, those are read from files <em>you</em> provide — not from those extensions' data. The imported data becomes your data in LocalTabs, stored the same way as any other session.</p>
+<h2>Your control and deletion</h2>
+<p>You have full control over your data:</p>
+<ul>
+<li><strong>Free tier:</strong> delete sessions in the LocalTabs popup at any time. They are removed from <code>chrome.storage.local</code> immediately.</li>
+<li><strong>Paid vault tier:</strong> session snapshots are stored as ordinary <code>.json</code> files in your vault folder. Delete them the way you delete any other file — LocalTabs has no pruning or bulk-delete interface, by design. <strong>LocalTabs never deletes a snapshot automatically, ever.</strong> A tool that sells durability does not get to quietly discard your history; if you want a snapshot gone, you remove the file yourself.</li>
+</ul>
+<p>You can also uninstall the extension at any time, which removes all LocalTabs data from your browser storage. Vault files you have already written to disk remain in your folder.</p>
+<h2>License and payments</h2>
+<p>License keys are validated offline. No payment data, personal information, or license details are transmitted by the extension. Key fulfillment is handled manually outside the product by the seller.</p>
+<h2>Children's privacy</h2>
+<p>LocalTabs is not directed at children under 13.</p>
+<p>We are not repeating the usual "if we learn a child has submitted data we will delete it" language, because for this product it would be untrue: <strong>LocalTabs transmits nothing and we receive nothing</strong>, so there is no data of any user — child or adult — for us to learn about, hold, or delete. Anything a child saved would sit on that child's own device, under the control of whoever administers it, and can be removed by deleting the sessions or uninstalling the extension.</p>
+<h2>Changes to this policy</h2>
+<p>We may update this policy. Updates will be posted here with the date changed. Continued use of LocalTabs after an update means you accept the new terms.</p>
+<h2>Questions or concerns</h2>
+<p>Contact the developer: <strong>SUPPORT_EMAIL_PLACEHOLDER</strong></p>
+<hr />
+<p><em>LocalTabs is a Chrome/Edge extension that reads tab titles and URLs (classified as "web browsing activity" under the Chrome Web Store User Data Policy). This policy describes how those permissions are used and how your data is stored. No data is collected beyond what you explicitly save, and no data ever leaves your device or your chosen vault folder.</em></p>
+<footer>Botonomy — contact: botonomy0@gmail.com · <a href="index.html">All policies</a></footer>
+</body></html>
